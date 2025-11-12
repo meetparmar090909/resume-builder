@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Create Your Professional Resume</title>
+    <link rel="stylesheet" href="home-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>ResumeBuilder</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#templates">Templates</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+            </ul>
+            <div class="nav-right">
+                <span class="user-email" id="userEmail"></span>
+                <button class="nav-cta" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Create a Resume That Stands Out</h1>
+            <p class="hero-subtitle">Build a professional resume in minutes with our easy-to-use builder</p>
+            <div class="hero-features">
+                <div class="feature-item">
+                    <span class="icon">✓</span>
+                    <span>Professional Templates</span>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">✓</span>
+                    <span>Easy Customization</span>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">✓</span>
+                    <span>Download as PDF</span>
+                </div>
+            </div>
+            <button class="cta-button" onclick="document.getElementById('templates').scrollIntoView({behavior: 'smooth'})">Get Started - It's Free</button>
+        </div>
+        <div class="hero-image">
+            <div class="resume-mockup">
+                <div class="mockup-header"></div>
+                <div class="mockup-content">
+                    <div class="mockup-line"></div>
+                    <div class="mockup-line short"></div>
+                    <div class="mockup-line"></div>
+                    <div class="mockup-line medium"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Resume Builder?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Easy to Use</h3>
+                    <p>Intuitive interface that makes resume building simple and fast</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Beautiful Templates</h3>
+                    <p>Choose from professionally designed templates</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-time Preview</h3>
+                    <p>See changes instantly as you type</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Auto-Save</h3>
+                    <p>Never lose your progress with automatic saving</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Create resumes on any device</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>Your data stays on your device</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Choose Template</h3>
+                    <p>Select a template that matches your style</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Fill Your Info</h3>
+                    <p>Add your details with our easy form</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Download</h3>
+                    <p>Export your resume as a PDF</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates Section -->
+    <div class="templates-container" id="templates">
+        <div class="container">
+            <h2>Choose Your Template</h2>
+            <p class="subtitle">Select a template that best represents your professional style</p>
+            
+            <div class="templates-grid">
+            <!-- Professional Template -->
+            <div class="template-card" onclick="selectTemplate('professional')">
+                <div class="template-preview">
+                    <div class="preview-header professional-preview">
+                        <div class="preview-name">John Doe</div>
+                        <div class="preview-title">Software Engineer</div>
+                        <div class="preview-line professional-line"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title professional-color">Experience</div>
+                        <div class="preview-text-line"></div>
+                        <div class="preview-text-line short"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title professional-color">Education</div>
+                        <div class="preview-text-line"></div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Professional</h3>
+                    <p>Classic design perfect for corporate positions</p>
+                    <button class="select-btn">Select Template</button>
+                </div>
+            </div>
+
+            <!-- Modern Template -->
+            <div class="template-card" onclick="selectTemplate('modern')">
+                <div class="template-preview">
+                    <div class="preview-header modern-preview">
+                        <div class="preview-name">John Doe</div>
+                        <div class="preview-title">Software Engineer</div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title modern-color">Experience</div>
+                        <div class="preview-text-line"></div>
+                        <div class="preview-text-line short"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title modern-color">Education</div>
+                        <div class="preview-text-line"></div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Modern</h3>
+                    <p>Sleek gradient design for tech professionals</p>
+                    <button class="select-btn">Select Template</button>
+                </div>
+            </div>
+
+            <!-- Creative Template -->
+            <div class="template-card" onclick="selectTemplate('creative')">
+                <div class="template-preview">
+                    <div class="preview-header creative-preview">
+                        <div class="preview-name">John Doe</div>
+                        <div class="preview-title">Software Engineer</div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title creative-color">Experience</div>
+                        <div class="preview-text-line"></div>
+                        <div class="preview-text-line short"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title creative-color">Education</div>
+                        <div class="preview-text-line"></div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Creative</h3>
+                    <p>Bold design for creative professionals</p>
+                    <button class="select-btn">Select Template</button>
+                </div>
+            </div>
+
+            <!-- Minimal Template -->
+            <div class="template-card" onclick="selectTemplate('minimal')">
+                <div class="template-preview">
+                    <div class="preview-header minimal-preview">
+                        <div class="preview-name">John Doe</div>
+                        <div class="preview-title">Software Engineer</div>
+                        <div class="preview-line minimal-line"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title minimal-color">Experience</div>
+                        <div class="preview-text-line"></div>
+                        <div class="preview-text-line short"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title minimal-color">Education</div>
+                        <div class="preview-text-line"></div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Minimal</h3>
+                    <p>Clean and elegant minimalist design</p>
+                    <button class="select-btn">Select Template</button>
+                </div>
+            </div>
+
+            <!-- Executive Template -->
+            <div class="template-card" onclick="selectTemplate('executive')">
+                <div class="template-preview">
+                    <div class="preview-header executive-preview">
+                        <div class="preview-name">John Doe</div>
+                        <div class="preview-title">Software Engineer</div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title executive-color">Experience</div>
+                        <div class="preview-text-line"></div>
+                        <div class="preview-text-line short"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-section-title executive-color">Education</div>
+                        <div class="preview-text-line"></div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Executive</h3>
+                    <p>Premium design for senior positions</p>
+                    <button class="select-btn">Select Template</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ResumeBuilder</h3>
+                    <p>Create professional resumes in minutes</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#templates">Templates</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ResumeBuilder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Display user email
+        const userEmail = localStorage.getItem('userEmail');
+        if (userEmail) {
+            document.getElementById('userEmail').textContent = userEmail;
+        }
+
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userEmail');
+                window.location.href = 'login.html';
+            }
+        }
+
+        function selectTemplate(templateName) {
+            // Save selected template to localStorage
+            localStorage.setItem('selectedTemplate', templateName);
+            // Redirect to resume builder
+            window.location.href = 'build.html';
+        }
+
+        // Trigger animations when elements come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            const stepCards = document.querySelectorAll('.step-card');
+            const templateCards = document.querySelectorAll('.template-card');
+            
+            // Create intersection observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('appear');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observe elements
+            featureCards.forEach(card => observer.observe(card));
+            stepCards.forEach(card => observer.observe(card));
+            templateCards.forEach(card => observer.observe(card));
+            
+            // Trigger initial animations for elements already in view
+            setTimeout(() => {
+                featureCards.forEach(card => card.classList.add('appear'));
+                stepCards.forEach(card => card.classList.add('appear'));
+                templateCards.forEach(card => card.classList.add('appear'));
+            }, 100);
+            
+            // Mobile navigation toggle
+            const navMenu = document.querySelector('.nav-menu');
+            const navContainer = document.querySelector('.nav-container');
+            
+            // Add mobile menu button for smaller screens
+            const menuButton = document.createElement('button');
+            menuButton.innerHTML = '☰';
+            menuButton.className = 'mobile-menu-btn';
+            menuButton.setAttribute('aria-label', 'Toggle navigation menu');
+            menuButton.style.cssText = `
+                display: none;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: #000;
+                padding: 5px 10px;
+                margin-left: 10px;
+            `;
+            
+            // Insert menu button after logo
+            navContainer.insertBefore(menuButton, navMenu);
+            
+            // Add mobile styles
+            const style = document.createElement('style');
+            style.textContent = `
+                @media (max-width: 768px) {
+                    .nav-menu {
+                        position: fixed;
+                        top: 70px;
+                        left: 0;
+                        right: 0;
+                        background: white;
+                        flex-direction: column;
+                        align-items: center;
+                        padding: 20px 0;
+                        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                        transform: translateY(-100%);
+                        transition: transform 0.3s ease;
+                        z-index: 1000;
+                    }
+                    
+                    .nav-menu.active {
+                        transform: translateY(0);
+                    }
+                    
+                    .nav-menu li {
+                        margin: 10px 0;
+                    }
+                    
+                    .mobile-menu-btn {
+                        display: block !important;
+                    }
+                    
+                    .hero-section {
+                        grid-template-columns: 1fr;
+                        text-align: center;
+                        gap: 30px;
+                        padding: 50px 20px;
+                    }
+                    
+                    .hero-content {
+                        align-items: center;
+                    }
+                    
+                    .hero-features {
+                        align-items: center;
+                    }
+                    
+                    .features-grid {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+                    
+                    .steps-grid {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+                    
+                    .templates-grid {
+                        grid-template-columns: 1fr;
+                        max-width: 500px;
+                        margin: 0 auto;
+                    }
+                }
+                
+                @media (max-width: 480px) {
+                    .features-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .steps-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .hero-content h1 {
+                        font-size: 2rem;
+                    }
+                    
+                    .hero-subtitle {
+                        font-size: 1rem;
+                    }
+                    
+                    .cta-button {
+                        padding: 15px 25px;
+                        font-size: 0.9rem;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Toggle mobile menu
+            menuButton.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!navContainer.contains(event.target) && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

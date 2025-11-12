@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ResumeBuilder</title>
+    <link rel="stylesheet" href="login-styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <div class="brand">
+                <h1>ResumeBuilder</h1>
+                <p>Create professional resumes in minutes</p>
+            </div>
+            <div class="illustration">
+                <div class="resume-icon">
+                    <div class="icon-header"></div>
+                    <div class="icon-lines">
+                        <div class="line"></div>
+                        <div class="line short"></div>
+                        <div class="line"></div>
+                        <div class="line medium"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-box">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Sign in to continue building your resume</p>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">Sign In</button>
+                </form>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <button class="demo-btn" onclick="demoLogin()">Try Demo Account</button>
+
+                <p class="signup-text">
+                    Don't have an account? <a href="register.html">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation (in production, this would be server-side)
+            if (email && password) {
+                // Store login state
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                
+                // Redirect to home page
+                window.location.href = 'index.html';
+            }
+        }
+
+        function demoLogin() {
+            // Demo account login
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', 'demo@resumebuilder.com');
+            window.location.href = 'index.html';
+        }
+
+        // Add mobile enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add focus management for better mobile experience
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    // Scroll to input on focus for better mobile experience
+                    setTimeout(() => {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                });
+            });
+            
+            // Add keyboard handling for mobile
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    // On mobile, pressing enter in forms should submit
+                    if (e.target.tagName === 'INPUT') {
+                        const inputs = Array.from(loginForm.querySelectorAll('input'));
+                        const currentIndex = inputs.indexOf(e.target);
+                        if (currentIndex === inputs.length - 1) {
+                            // Last input, submit form
+                            handleLogin(new Event('submit'));
+                        } else {
+                            // Focus next input
+                            inputs[currentIndex + 1].focus();
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

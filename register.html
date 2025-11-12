@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ResumeBuilder</title>
+    <link rel="stylesheet" href="login-styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <div class="brand">
+                <h1>ResumeBuilder</h1>
+                <p>Create professional resumes in minutes</p>
+            </div>
+            <div class="illustration">
+                <div class="resume-icon">
+                    <div class="icon-header"></div>
+                    <div class="icon-lines">
+                        <div class="line"></div>
+                        <div class="line short"></div>
+                        <div class="line"></div>
+                        <div class="line medium"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-box">
+                <h2>Create Account</h2>
+                <p class="subtitle">Sign up to start building your resume</p>
+
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+
+                    <button type="submit" class="login-btn">Sign Up</button>
+                </form>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <button class="demo-btn" onclick="demoLogin()">Try Demo Account</button>
+
+                <p class="signup-text">
+                    Already have an account? <a href="login.html">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Simple validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            // In a real application, this would be sent to a server
+            // For this demo, we'll just store it locally
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const existingUser = users.find(user => user.email === email);
+            
+            if (existingUser) {
+                alert('An account with this email already exists!');
+                return;
+            }
+            
+            // Save user data
+            users.push({ name, email, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Log in the user
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            
+            alert('Account created successfully!');
+            window.location.href = 'index.html';
+        }
+
+        function demoLogin() {
+            // Demo account login
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', 'demo@resumebuilder.com');
+            window.location.href = 'index.html';
+        }
+        
+        // Add mobile enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add focus management for better mobile experience
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    // Scroll to input on focus for better mobile experience
+                    setTimeout(() => {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                });
+            });
+            
+            // Add keyboard handling for mobile
+            const registerForm = document.getElementById('registerForm');
+            registerForm.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    // On mobile, pressing enter in forms should submit
+                    if (e.target.tagName === 'INPUT') {
+                        const inputs = Array.from(registerForm.querySelectorAll('input'));
+                        const currentIndex = inputs.indexOf(e.target);
+                        if (currentIndex === inputs.length - 1) {
+                            // Last input, submit form
+                            handleRegister(new Event('submit'));
+                        } else {
+                            // Focus next input
+                            inputs[currentIndex + 1].focus();
+                        }
+                    }
+                }
+            });
+            
+            // Add password strength indicator
+            const passwordInput = document.getElementById('password');
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+                
+                if (password.length >= 6) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                // Only show feedback on mobile devices
+                if (window.innerWidth <= 768) {
+                    let message = '';
+                    switch(strength) {
+                        case 0:
+                        case 1:
+                            message = 'Weak password';
+                            break;
+                        case 2:
+                        case 3:
+                            message = 'Medium password';
+                            break;
+                        case 4:
+                            message = 'Strong password';
+                            break;
+                    }
+                    
+                    if (message && !this.nextElementSibling?.classList?.contains('password-strength')) {
+                        const strengthIndicator = document.createElement('div');
+                        strengthIndicator.className = 'password-strength';
+                        strengthIndicator.textContent = message;
+                        strengthIndicator.style.cssText = `
+                            font-size: 0.8rem;
+                            margin-top: 5px;
+                            color: ${strength < 2 ? '#ff0000' : strength < 4 ? '#ff9900' : '#00aa00'};
+                        `;
+                        this.parentNode.insertBefore(strengthIndicator, this.nextSibling);
+                    } else if (this.nextElementSibling?.classList?.contains('password-strength')) {
+                        this.nextElementSibling.textContent = message;
+                        this.nextElementSibling.style.color = strength < 2 ? '#ff0000' : strength < 4 ? '#ff9900' : '#00aa00';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

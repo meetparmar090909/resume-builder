@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Build Your Resume</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>ResumeBuilder</h2>
+            </div>
+            <div class="nav-right-builder">
+                <span class="user-email" id="userEmail"></span>
+                <div class="action-buttons">
+                <button id="backBtn" class="btn btn-back" onclick="window.location.href='index.html'">← Back to Templates</button>
+                    <a id="directDownloadLink" style="display: none;"></a>
+                    <button class="btn btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="builder-container">
+            <!-- Form Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Build Your Resume</h2>
+                    <p class="section-description">Fill in your details below and watch your resume come to life</p>
+                </div>
+                
+                <!-- Personal Information -->
+                <div class="form-group">
+                    <h3>Personal Information</h3>
+                    <div class="image-upload-container">
+                        <div class="image-preview-box" id="imagePreviewBox">
+                            <img id="profileImagePreview" src="" alt="" style="display: none;">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                                <p>Upload Photo</p>
+                            </div>
+                        </div>
+                        <input type="file" id="profileImage" accept="image/*" class="image-input" onchange="handleImageUpload(event)">
+                        <label for="profileImage" class="upload-btn">Choose Photo</label>
+                        <button class="btn btn-remove" id="removeImageBtn" onclick="removeImage()" style="display: none;">Remove Photo</button>
+                    </div>
+                    <input type="text" id="fullName" placeholder="Full Name" class="input-field">
+                    <input type="text" id="jobTitle" placeholder="Job Title" class="input-field">
+                    <input type="email" id="email" placeholder="Email" class="input-field">
+                    <input type="tel" id="phone" placeholder="Phone Number" class="input-field">
+                    <input type="text" id="location" placeholder="Location" class="input-field">
+                    <textarea id="summary" placeholder="Professional Summary" class="input-field" rows="4"></textarea>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-group">
+                    <h3>Work Experience</h3>
+                    <div id="experienceContainer"></div>
+                    <button class="btn btn-add" onclick="addExperience()">+ Add Experience</button>
+                </div>
+
+                <!-- Education -->
+                <div class="form-group">
+                    <h3>Education</h3>
+                    <div id="educationContainer"></div>
+                    <button class="btn btn-add" onclick="addEducation()">+ Add Education</button>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-group">
+                    <h3>Skills</h3>
+                    <textarea id="skills" placeholder="Enter skills separated by commas (e.g., JavaScript, React, Node.js)" class="input-field" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <button onclick="updatePreview()" class="btn btn-primary">Save & Update Preview</button>
+                    <button onclick="downloadPDF()" class="btn btn-secondary" style="margin-left: 10px;">Download Resume</button>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <div class="preview-header-bar">
+                    <h2>Live Preview</h2>
+                    <span class="preview-badge">Manual Update</span>
+                    <button onclick="updatePreview()" class="btn btn-primary" style="margin-left: 10px;">Update Preview</button>
+                </div>
+                <div class="preview-wrapper">
+                <div id="resumePreview" class="resume-preview template-professional">
+                    <!-- Header -->
+                    <div class="resume-header">
+                        <div class="header-content">
+                            <img id="previewProfileImage" src="" alt="" class="profile-image" style="display: none;">
+                            <div class="header-text">
+                                <h1 class="resume-name" id="previewName">Your Name</h1>
+                                <p class="resume-title" id="previewTitle">Job Title</p>
+                                <div class="resume-contact">
+                                    <span id="previewEmail"></span>
+                                    <span id="previewPhone"></span>
+                                    <span id="previewLocation"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="resume-section" id="summarySection" style="display: none;">
+                        <h2 class="section-title">Professional Summary</h2>
+                        <p id="previewSummary"></p>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="resume-section" id="experienceSection" style="display: none;">
+                        <h2 class="section-title">Work Experience</h2>
+                        <div id="previewExperience"></div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="resume-section" id="educationSection" style="display: none;">
+                        <h2 class="section-title">Education</h2>
+                        <div id="previewEducation"></div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="resume-section" id="skillsSection" style="display: none;">
+                        <h2 class="section-title">Skills</h2>
+                        <div id="previewSkills" class="skills-container"></div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check if user is logged in
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Display user email
+        const userEmail = localStorage.getItem('userEmail');
+        if (userEmail) {
+            document.getElementById('userEmail').textContent = userEmail;
+        }
+
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('resumeData');
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Test function for PDF download
+        function testPDFDownload() {
+            console.log('Testing PDF download...');
+            console.log('html2pdf available:', typeof html2pdf !== 'undefined');
+            console.log('html2canvas available:', typeof html2canvas !== 'undefined');
+        }
+        
+        // Add touch support for mobile devices
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add focus management for better mobile experience
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    // Scroll to input on focus for better mobile experience
+                    setTimeout(() => {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                });
+                
+                // Add larger touch targets for mobile
+                if (input.classList.contains('btn')) {
+                    input.style.minHeight = '44px'; // Minimum touch target size
+                }
+            });
+            
+            // Ensure buttons have adequate touch targets
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.style.minHeight = '44px';
+                button.style.minWidth = '44px';
+            });
+        });
+    </script>
+</body>
+</html>
